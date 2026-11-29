@@ -23,8 +23,14 @@ def bg_scene(c1, c2):
 
 def scene_intro(label, sec_label="家電", unit="台"):
     img, d = bg_scene((255, 138, 76), (255, 92, 138))
-    rrect(d, [W/2-260, 150, W/2+260, 250], 50, fill=WHITE)
-    ctext(d, W/2, 168, f"{sec_label}のコスパ比較", font(48), ORANGE)
+    # 見出し帯はテキスト幅に合わせて自動伸縮(長いsec_labelでも文字切れしない)
+    cap = f"{sec_label}のコスパ比較"
+    fs = 48
+    while tsize(d, cap, font(fs))[0] > 940 and fs > 30:
+        fs -= 2
+    hw = max(260, tsize(d, cap, font(fs))[0] / 2 + 44)
+    rrect(d, [W/2-hw, 150, W/2+hw, 250], 50, fill=WHITE)
+    ctext(d, W/2, 168, cap, font(fs), ORANGE)
     ctext(d, W/2, 430, "コスパ", font(170), WHITE, stroke=8, sfill=NAVY)
     ctext(d, W/2, 620, "ランキング", font(150), YEL, stroke=8, sfill=NAVY)
     lbl = f"【{label}編】"
