@@ -103,6 +103,7 @@ DRAWER_NAV = (
     '<div class="dgrp"><button class="dpar" onclick="cnTog(this)">日用品<span class="darr">▾</span></button>'
     '<div class="dsub"><a href="/nichiyo#ranking">ランキング</a><a href="/nichiyo#compare">徹底比較</a></div></div>'
     '<a class="dlink" href="/osusume">イチオシ商品</a>'
+    '<a class="dlink" href="/shift">飲食店シフト管理<span class="n">PR</span></a>'
     '<a class="dlink" href="/about">コスパとは</a>'
     '</nav></aside>'
     '<script>function cnMenu(o){var d=document.getElementById("cndrawer"),v=document.querySelector(".drawer-ov");'
@@ -704,6 +705,8 @@ ADMIN_BANNER = ('<a class="fbanner" href="/osusume"><div class="hico">🛍️</d
                 '<p>実際に選んだ<b>おすすめの逸品</b>を、写真と本音レビューでピンポイント紹介。「これ気になる！」が見つかる編集コーナー。</p></div><span class="fgo">見る →</span></a>')
 KADEN_BANNER = ('<a class="fbanner" href="/"><div class="hico">🔌</div><div><h3>家電コスパ ランキング</h3>'
                 '<p>ロボット掃除機・空気清浄機・イヤホンなど、満足度×価格の独自コスパ値で家電をランキング。重視ポイントや予算で選べる。</p></div><span class="fgo">見る →</span></a>')
+SHIFT_BANNER = ('<a class="fbanner" href="/shift"><div class="hico">🗓️</div><div><h3>飲食店向け シフト管理システム比較<span class="n">PR</span></h3>'
+                '<p>小規模店・水商売でも<b>10名まで無料</b>で始められるシフト管理を、料金・機能で比較。無料で試せる3選。</p></div><span class="fgo">見る →</span></a>')
 
 def _hubcards(cats, built):
     return "".join(f'<a class="hcard" href="{U(c["file"])}"><div class="hico">{c["icon"]}</div>'
@@ -832,8 +835,8 @@ def build_shift_compare():
 
 <h2>結論：どれを選ぶ？</h2>
 <div class="pkverdict"><b>タイプ別の答え</b>
-<b>水商売・飲食で「とにかく安く・簡単にシフト表」</b>なら<b>楽々シフト</b>。夜のお店の表記（7〜L）や同伴・体入まで考えられていて、10人までは無料、増えても激安です。<br>
-<b>最小機能でシンプルに</b>使いたいなら<b>アシフト</b>、<b>勤怠・給与までまとめたい</b>なら<b>ジョブカン勤怠</b>。まずは無料枠で試して、お店に合うものを選ぶのがおすすめです。</div>
+<strong>水商売・飲食で「とにかく安く・簡単にシフト表」</strong>なら<strong>楽々シフト</strong>。夜のお店の表記（7〜L）や同伴・体入まで考えられていて、10人までは無料、増えても激安です。<br>
+<strong>最小機能でシンプルに</strong>使いたいなら<strong>アシフト</strong>、<strong>勤怠・給与までまとめたい</strong>なら<strong>ジョブカン勤怠</strong>。まずは無料枠で試して、お店に合うものを選ぶのがおすすめです。</div>
 <a class="buy big" href="{SIGNUP}" target="_blank" rel="nofollow noopener">まずは楽々シフトを無料で試す →</a>
 
 <p class="note">※各社の料金・無料枠・機能は変更される場合があります。最新の内容は各公式サイトでご確認ください。本ページはプロモーション（PR）を含みます。</p>
@@ -855,6 +858,8 @@ def build_hub(built):
 <div class="hgrid">{_hubcards(KADEN_CATS, built)}</div>
 <div class="soonbox"><p class="lead">今後追加予定：</p>{coming}</div>
 {_cmp_section(KADEN_CATS, "家電")}
+<h2>お店の経営者の方へ</h2>
+{SHIFT_BANNER}
 {ABOUT_SEC}
 """
     open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(
@@ -1197,7 +1202,7 @@ table.pk td{border-bottom:1px solid var(--line);padding:8px;font-size:.88rem;ver
 .pkpost h2{font-size:1.2rem;border-left:5px solid #7a1f3d;padding-left:10px;margin:1.3em 0 .4em}
 .pkpost p{line-height:1.8}
 .pklead{font-size:1.02rem}
-.pkverdict{background:var(--chip);border-left:5px solid var(--accent);border-radius:12px;padding:14px 18px;margin:20px 0;font-size:.95rem}.pkverdict b{display:block;color:var(--accent);margin-bottom:4px}
+.pkverdict{background:var(--chip);border-left:5px solid var(--accent);border-radius:12px;padding:14px 18px;margin:20px 0;font-size:.95rem;line-height:1.75}.pkverdict b{display:block;color:var(--accent);margin-bottom:4px}.pkverdict strong{color:var(--accent)}
 .pkbuy{background:var(--card);border:2px solid #7a1f3d;border-radius:16px;padding:18px;margin:18px 0;text-align:center}
 .pkprice{font-size:1.9rem;font-weight:900;color:var(--accent)}.pkprice .pkpn{display:inline-block;font-size:.8rem;color:var(--sub);font-weight:700;margin-left:8px}
 .pkbuy .buy.big{background:#7a1f3d;max-width:420px;margin:12px auto 0}
