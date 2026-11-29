@@ -770,6 +770,80 @@ ABOUT_SEC = ('<h2>コスパナビとは</h2><p>価格.comのように"全部載�
              '<b>調整できるツール</b>で、あなたの条件に合う最適解を提示します。データは楽天市場・Yahoo!ショッピングのレビュー・価格に基づき毎日更新。'
              '詳しくは<a href="/about">コスパ値とは</a>。</p>')
 
+# ================= 小規模飲食店向け シフト管理システム比較（編集記事・PR） =================
+def build_shift_compare():
+    SIGNUP = "https://shift.rankingsjp.org/signup"
+    body = f"""
+<div class="nv2">
+<nav class="crumb"><a href="/">コスパナビ</a> › シフト管理システム比較</nav>
+<div class="nhero"><h1>小規模飲食店の<br>シフト管理システム比較<span class="yr">2026</span></h1>
+<p><b>無料で始められる</b>飲食店向けシフト管理を、無料枠・料金・機能で比較。水商売（キャバ・ラウンジ・スナック）対応から勤怠まで、お店に合う1つが分かります。</p></div>
+<p class="lead">「Excelのシフト作りがしんどい」「アプリを入れてもスタッフが使ってくれない」——そんな<b>小規模店</b>向けに、<b>10名まで無料</b>で始められるシフト管理を3つ、正直に比較しました。</p>
+
+<div class="sftcards">
+<article class="sftcard sftcard-1">
+<div class="sfthead"><span class="sftrank">1位</span><div><h2>楽々シフト<span class="sfttag">水商売〜飲食に強い</span></h2><p class="sftsub">希望はURLで集めて1クリックで下書き。安さが段違い</p></div></div>
+<div class="sftfree">👥 <b>10人まで 0円</b><span class="sftnote">カード登録なし・すぐ使える</span></div>
+<div class="sftprice">11〜19人目：<b>1人 50円/月</b> ／ 20人目〜：<b>1人 100円/月</b><br><span class="sftex">例）20人＝550円、30人＝1,550円。店舗数・管理者アカウントが増えても料金は変わりません。</span></div>
+<ul class="sftul">
+<li><b>7〜L・19:00表記</b>、25:00（深夜）対応で<b>夜のお店に最適</b>。同伴・体入も扱える</li>
+<li>スタッフは<b>アプリ/ログイン不要</b>。配ったURLから希望を入れるだけ→未提出も一目</li>
+<li>先月コピー・固定シフト一括入力・複数店舗共有・A4印刷/CSV・スマホ編集</li>
+<li>※勤怠打刻・給与計算・バック計算は非対応（シフト表づくりに特化）</li>
+</ul>
+<p class="sftfor"><b>こんな店に：</b>キャバ・ラウンジ・ガールズバー・スナック〜飲食・小売・サロンで、<b>とにかく安く・簡単にシフト表だけ</b>作りたい店</p>
+<a class="buy big" href="{SIGNUP}" target="_blank" rel="nofollow noopener">楽々シフトを無料ではじめる →</a>
+</article>
+
+<article class="sftcard">
+<div class="sfthead"><span class="sftrank">2位</span><div><h2>アシフト（assift）<span class="sfttag">シンプル重視</span></h2><p class="sftsub">Googleアカウントで登録不要。まず試しやすい</p></div></div>
+<div class="sftfree">👥 <b>10名まで 無料</b></div>
+<div class="sftprice">11名以上は有料プラン<span class="sftex">（料金は公式サイトでご確認ください）</span></div>
+<ul class="sftul">
+<li>直感的なUIのシンプルなシフト管理</li>
+<li>勤務可能曜日・シフトパターン登録で<b>自動作成</b></li>
+<li>専用URLで確定シフトを共有</li>
+</ul>
+<p class="sftfor"><b>こんな店に：</b>機能は最小限でいい、<b>とにかくシンプル</b>に使いたい小規模店</p>
+</article>
+
+<article class="sftcard">
+<div class="sfthead"><span class="sftrank">3位</span><div><h2>ジョブカン勤怠<span class="sfttag">勤怠もまとめたい</span></h2><p class="sftsub">大手・多機能。シフト＋打刻＋休暇管理まで</p></div></div>
+<div class="sftfree">👥 <b>無料プランあり</b><span class="sftnote">（小規模向け・人数/保持に制限）</span></div>
+<div class="sftprice">有料は機能別プラン<span class="sftex">（料金は公式サイトでご確認ください）</span></div>
+<ul class="sftul">
+<li>シフト作成だけでなく<b>勤怠打刻・休暇管理</b>までカバー</li>
+<li>大手で導入実績が多く、サポートも手厚い</li>
+<li>多機能ゆえ、シフトだけ欲しい小規模店にはやや重め</li>
+</ul>
+<p class="sftfor"><b>こんな店に：</b>シフトだけでなく<b>勤怠・給与連携もまとめて</b>管理したい店</p>
+</article>
+</div>
+
+<h2>ひと目で比較</h2>
+<div class="sfttable"><table class="cmp3">
+<tr><th>　</th><th>楽々シフト</th><th>アシフト</th><th>ジョブカン勤怠</th></tr>
+<tr><td>無料枠</td><td><b>10人まで0円</b></td><td>10名まで無料</td><td>無料プランあり</td></tr>
+<tr><td>11人〜の料金</td><td><b>50〜100円/人</b>と安い</td><td>有料（要確認）</td><td>有料（要確認）</td></tr>
+<tr><td>夜のお店対応</td><td><b>◎ 7〜L表記・同伴/体入</b></td><td>△</td><td>△</td></tr>
+<tr><td>勤怠・給与</td><td>非対応</td><td>非対応</td><td><b>対応</b></td></tr>
+<tr><td>手軽さ</td><td>スタッフ登録不要</td><td>登録不要で簡単</td><td>多機能で設定多め</td></tr>
+</table></div>
+
+<h2>結論：どれを選ぶ？</h2>
+<div class="pkverdict"><b>タイプ別の答え</b>
+<b>水商売・飲食で「とにかく安く・簡単にシフト表」</b>なら<b>楽々シフト</b>。夜のお店の表記（7〜L）や同伴・体入まで考えられていて、10人までは無料、増えても激安です。<br>
+<b>最小機能でシンプルに</b>使いたいなら<b>アシフト</b>、<b>勤怠・給与までまとめたい</b>なら<b>ジョブカン勤怠</b>。まずは無料枠で試して、お店に合うものを選ぶのがおすすめです。</div>
+<a class="buy big" href="{SIGNUP}" target="_blank" rel="nofollow noopener">まずは楽々シフトを無料で試す →</a>
+
+<p class="note">※各社の料金・無料枠・機能は変更される場合があります。最新の内容は各公式サイトでご確認ください。本ページはプロモーション（PR）を含みます。</p>
+</div>
+"""
+    title = "小規模飲食店のシフト管理システム比較2026｜無料で始める3選（水商売対応）"
+    desc = "小規模飲食店・水商売向けシフト管理システムを無料枠・料金・機能で比較。10名まで無料で始められる楽々シフト・アシフト・ジョブカン勤怠を正直に比較しました。"
+    open(os.path.join(SITE, "shift.html"), "w", encoding="utf-8").write(
+        shell(title, desc, body, path="shift.html"))
+
 def build_hub(built):
     # 家電ハブ(トップ /)
     coming = "".join(f'<span class="soon">{c}</span>' for c in COMING)
@@ -1159,6 +1233,25 @@ table.pk td{border-bottom:1px solid var(--line);padding:8px;font-size:.88rem;ver
 .trip .tsum h2{border:0;padding:0;margin:.1em 0 .45em}
 .trip .tact{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px}.trip .tact a{font-weight:700;text-decoration:none}
 @media(max-width:560px){.trip .thov h1{font-size:1.42rem}.trip .tstop img{height:200px}.trip .thero{min-height:240px}}
+/* ===== シフト管理システム比較(/shift) ===== */
+.sftcards{display:flex;flex-direction:column;gap:16px;margin:16px 0}
+.sftcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:0 3px 12px rgba(0,0,0,.05)}
+.sftcard-1{border:2px solid var(--accent);box-shadow:0 10px 28px rgba(255,90,31,.15)}
+.sfthead{display:flex;align-items:flex-start;gap:14px;margin-bottom:12px}
+.sftrank{flex:none;width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.sftcard-1 .sftrank{background:var(--accent)}
+.sfthead h2{margin:0;font-size:1.35rem;border:0;padding:0}
+.sfttag{display:inline-block;background:var(--chip);color:var(--accent);border-radius:7px;padding:2px 9px;font-size:.72rem;font-weight:800;margin-left:8px;vertical-align:middle}
+.sftsub{margin:.2em 0 0;color:var(--sub);font-size:.9rem}
+.sftfree{background:var(--bg);border-radius:12px;padding:12px 16px;font-size:1.05rem;margin-bottom:10px}.sftfree b{color:var(--accent);font-size:1.25rem}
+.sftfree .sftnote{color:var(--sub);font-size:.8rem;font-weight:600;margin-left:10px}
+.sftprice{font-size:.95rem;line-height:1.7;margin-bottom:10px}.sftprice b{color:var(--ink)}.sftprice .sftex{color:var(--sub);font-size:.82rem}
+.sftul{margin:.4em 0;padding-left:1.2em;line-height:1.7}.sftul li{margin:4px 0;font-size:.92rem}
+.sftfor{background:var(--chip);border-radius:10px;padding:10px 14px;font-size:.9rem;margin:10px 0}
+.sfttable{overflow-x:auto}
+.sfttable .cmp3 th{background:var(--bg)}
+.sfttable .cmp3 td:first-child,.sfttable .cmp3 th:first-child{white-space:nowrap;color:var(--sub);font-weight:700}
+.sfttable .cmp3 th:nth-child(2),.sfttable .cmp3 td:nth-child(2){background:var(--chip)}
 """
 
 # CSS内容のハッシュでキャッシュバスト(?v=)。CSSを変えるたびURLが変わり、ブラウザが必ず再取得する。
@@ -1180,6 +1273,7 @@ if __name__ == "__main__":
     build_hub(built)
     build_nichiyo_hub(built)
     build_osusume_hub()
+    build_shift_compare()
     build_static()
     build_seo()
     # styles.css
