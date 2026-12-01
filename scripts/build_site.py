@@ -214,6 +214,7 @@ def rakuten_afl(url):
 # 空のままなら非表示 → セールが無い期間・終了後に貼り替え忘れても「開催中」等の誤情報が出ない安全設計。
 # (バナー画像・リンク・開催日・アフィリIDはすべて楽天発行のソースに含まれるので、文言はこちらで書かない)
 RAKUTEN_BANNER_HTML = r"""
+<a href="https://hb.afl.rakuten.co.jp/hsc/5a220119.77cb8930.5a22011a.384276e9/?link_type=pict&ut=eyJwYWdlIjoic2hvcCIsInR5cGUiOiJwaWN0IiwiY29sIjoxLCJjYXQiOiI0NCIsImJhbiI6Mjc5NDg1OCwiYW1wIjpmYWxzZX0%3D" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hsb/5a220119.77cb8930.5a22011a.384276e9/?me_id=1&me_adv_id=2794858&t=pict" border="0" style="margin:2px" alt="" title=""></a>
 """
 MARATHON = (f'<div class="rbanner">{RAKUTEN_BANNER_HTML.strip()}</div>'
             if RAKUTEN_BANNER_HTML.strip() else '')
