@@ -198,9 +198,6 @@ GO5 = ('<div id="go5bar"></div>'
 
 AD = ''
 
-# 楽天お買い物マラソン告知バナー(トップのふるさと⇔家電の間)。開催中だけTrueにしてビルドするとONになる。
-# お買い物マラソンは不定期(月1-2回/数日間)なので、開催に合わせて MARATHON_ON を切り替える運用。
-MARATHON_ON = True
 # 楽天アフィリエイトID(hgc手動リンク用の4分割ドット形式)。ローカルはsecrets、CIは環境変数。
 try:
     from secrets import RAKUTEN_AFFILIATE_ID as _AFFID
@@ -211,12 +208,15 @@ def rakuten_afl(url):
     import urllib.parse as _up
     e = _up.quote(url, safe="")
     return f"https://hb.afl.rakuten.co.jp/hgc/{_AFFID}/?pc={e}&m={e}" if _AFFID else url
-# マラソンバナーは内部ページではなく楽天市場へ直接送客(開催中は買い回りで全市場が対象→直リンクでアフィリ成立)
-MARATHON_HREF = rakuten_afl("https://www.rakuten.co.jp/")
-MARATHON = (f'<a class="mbanner" href="{MARATHON_HREF}" target="_blank" rel="nofollow sponsored noopener"><span class="mico">🎉</span>'
-            '<span class="mtxt"><span class="mtag">楽天お買い物マラソン 開催中</span>'
-            '<span class="mmain">掲載アイテムがお得！<b>最大半額クーポン</b>・買い回りでポイント最大<b>10倍</b></span></span>'
-            '<span class="mgo">楽天市場でお得に買う →</span></a>') if MARATHON_ON else ''
+
+# 楽天公式アフィリエイトバナー(スーパーSALE等の大型セール告知)。トップのふるさと⇔家電の間に表示。
+# 使い方: 楽天アフィリエイト管理画面で「バナー(468×60推奨)」のソースをコピーし、下の三連引用符内に貼るだけ。
+# 空のままなら非表示 → セールが無い期間・終了後に貼り替え忘れても「開催中」等の誤情報が出ない安全設計。
+# (バナー画像・リンク・開催日・アフィリIDはすべて楽天発行のソースに含まれるので、文言はこちらで書かない)
+RAKUTEN_BANNER_HTML = r"""
+"""
+MARATHON = (f'<div class="rbanner">{RAKUTEN_BANNER_HTML.strip()}</div>'
+            if RAKUTEN_BANNER_HTML.strip() else '')
 
 def load(slug):
     d = json.load(open(os.path.join(DATA, slug + ".json"), encoding="utf-8"))
@@ -1050,15 +1050,10 @@ a{color:var(--accent2)}
 .go5 a{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;color:#fff;text-decoration:none;padding:9px 14px;font-size:.92rem;font-weight:800}
 .go5 a b{color:#ffe14d}.go5 .gift{font-size:1.25rem}
 .go5 .gbtn{background:#fff;color:#e0242b;border-radius:999px;padding:4px 14px;font-size:.82rem;font-weight:800;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.15)}
-.mbanner{display:flex;align-items:center;gap:14px;background:linear-gradient(100deg,#ff6b8a,#e81f46);border-radius:16px;padding:14px 20px;margin:16px 0;text-decoration:none;color:#fff;box-shadow:0 5px 20px rgba(232,31,70,.30)}
-.mbanner .mico{font-size:2rem;flex:none}
-.mbanner .mtxt{flex:1;min-width:0}
-.mbanner .mtag{display:inline-block;background:rgba(255,255,255,.22);border-radius:999px;padding:2px 11px;font-size:.73rem;font-weight:800;margin-bottom:4px}
-.mbanner .mmain{display:block;font-size:.96rem;font-weight:800;line-height:1.45}.mbanner .mmain b{color:#ffe14d}
-.mbanner .mgo{flex:none;background:#fff;color:#e0243a;border-radius:999px;padding:9px 18px;font-size:.84rem;font-weight:800;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.18)}
-@media(max-width:560px){.mbanner{flex-wrap:wrap;gap:4px 10px;padding:12px 16px}.mbanner .mico{font-size:1.5rem}
-.mbanner .mtag{font-size:.68rem;padding:1px 9px;margin-bottom:2px}.mbanner .mmain{font-size:.82rem;line-height:1.35}
-.mbanner .mgo{flex:1 1 100%;text-align:center;margin-top:9px;padding:9px;font-size:.84rem;white-space:normal}}
+/* 楽天公式バナー(468×60等)の表示枠。中央寄せ＋スマホは幅に合わせて自動縮小。1x1計測ピクセルは原寸のまま */
+.rbanner{display:flex;flex-direction:column;align-items:center;margin:18px 0}
+.rbanner a{line-height:0;max-width:100%}
+.rbanner img{max-width:100%;height:auto;border:0;border-radius:12px}
 .ebridge{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#fff3ec,#ffe6f0);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:14px;padding:14px 18px;margin:16px 0;text-decoration:none;color:var(--ink);box-shadow:0 2px 10px rgba(255,122,69,.12)}
 .ebridge .eico{font-size:2rem;flex:none}.ebridge h3{margin:0;font-size:1.05rem;color:#c2410c}.ebridge p{margin:3px 0 0;font-size:.82rem;color:#6b5a52}.ebridge .ego{margin-left:auto;color:#fff;background:var(--accent);border-radius:999px;padding:7px 16px;font-weight:800;white-space:nowrap}
 main{max-width:1000px;margin:0 auto;padding:8px 16px 50px}
