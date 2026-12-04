@@ -99,7 +99,12 @@ def nav():
     return (
         '<header class="navwrap"><div class="nav">'
         '<button class="menubtn" aria-label="メニューを開く" onclick="cnMenu(1)">☰</button>'
-        '<a class="brand" href="/">コスパ<b>ナビ</b></a></div></header>'
+        '<a class="brand" href="/">コスパ<b>ナビ</b></a>'
+        '<nav class="topnav">'
+        '<a href="/furusato">ふるさと納税ランキング</a>'
+        '<a href="/">家電コスパ ランキング</a>'
+        '<a href="/nichiyo">日用品コスパランキング</a>'
+        '</nav></div></header>'
         '<div class="drawer-ov" onclick="cnMenu(0)"></div>'
         '<aside class="drawer" id="cndrawer">'
         '<div class="drawer-hd"><a class="brand" href="/">コスパ<b>ナビ</b></a>'

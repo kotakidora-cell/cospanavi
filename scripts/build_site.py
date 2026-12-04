@@ -86,7 +86,12 @@ def U(file):
 DRAWER_NAV = (
     '<header class="navwrap"><div class="nav">'
     '<button class="menubtn" aria-label="メニューを開く" onclick="cnMenu(1)">☰</button>'
-    '<a class="brand" href="/">コスパ<b>ナビ</b></a></div></header>'
+    '<a class="brand" href="/">コスパ<b>ナビ</b></a>'
+    '<nav class="topnav">'
+    '<a href="/furusato">ふるさと納税ランキング</a>'
+    '<a href="/">家電コスパ ランキング</a>'
+    '<a href="/nichiyo">日用品コスパランキング</a>'
+    '</nav></div></header>'
     '<div class="drawer-ov" onclick="cnMenu(0)"></div>'
     '<aside class="drawer" id="cndrawer">'
     '<div class="drawer-hd"><a class="brand" href="/">コスパ<b>ナビ</b></a>'
@@ -1020,6 +1025,10 @@ a{color:var(--accent2)}
 .navwrap{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .nav{display:flex;align-items:center;gap:12px;max-width:1040px;margin:0 auto;padding:9px 14px}
 .brand{flex:none;font-weight:900;text-decoration:none;color:var(--ink);font-size:1.3rem;letter-spacing:.01em}.brand b{color:var(--accent)}
+.topnav{display:flex;gap:4px 20px;margin-left:22px;flex-wrap:wrap}
+.topnav a{color:var(--ink);text-decoration:none;font-weight:800;font-size:.95rem;white-space:nowrap}
+.topnav a:hover{color:var(--accent)}
+@media(max-width:820px){.topnav{display:none}}
 .gnav{display:flex;align-items:center;gap:0;overflow-x:auto;min-width:0;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-left:auto}
 .gnav::-webkit-scrollbar{display:none}
 .ggrp{flex:none;display:flex;align-items:center;gap:18px}
