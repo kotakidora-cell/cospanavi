@@ -55,11 +55,9 @@ def scene_intro():
 
 def scene_rank(rank):
     it = ITEMS[rank]
-    cols = {3: ((120, 170, 255), (90, 130, 220)), 2: ((190, 195, 205), (150, 155, 170)),
-            1: ((255, 200, 70), (255, 150, 40))}
-    img, d = bg(*cols[rank])
+    img, d = bg(RED, (150, 14, 32))   # 全順位とも赤基調で統一(順位はバッジ＋1位の王冠で区別)
     bx, by = 175, 240
-    d.ellipse([bx-130, by-130, bx+130, by+130], fill=NAVY)
+    d.ellipse([bx-130, by-130, bx+130, by+130], fill=NAVY, outline=WHITE, width=6)
     ctext(d, bx, by-95, "第", font(48), WHITE)
     ctext(d, bx, by-55, str(rank), font(150), YEL)
     ctext(d, bx, by+78, "位", font(40), WHITE)
@@ -67,24 +65,24 @@ def scene_rank(rank):
         d.polygon([(W/2-140, 430), (W/2-70, 520), (W/2, 430), (W/2+70, 520), (W/2+140, 430),
                    (W/2+110, 580), (W/2-110, 580)], fill=YEL, outline=NAVY)
     paste_card(img, it["_img"], W/2, 740, 500)
-    # 商品名(短い表示名を自動縮小で1行に。文字切れ防止)
+    # 商品名(短い表示名を自動縮小で1行に。赤背景なので白文字＋紺縁)
     nm = it.get("disp", it["name"])
     fs = 52
     while tsize(d, nm, font(fs))[0] > W - 120 and fs > 34:
         fs -= 2
-    ctext(d, W/2, 1055, nm, font(fs), NAVY)
-    # 推しポイント2行
+    ctext(d, W/2, 1055, nm, font(fs), WHITE, stroke=5, sfill=NAVY)
+    # 推しポイント2行(白ピル)
     rrect(d, [70, 1180, W-70, 1330], 36, fill=WHITE)
     ctext(d, W/2, 1200, it["point"], font(48), RED)
     ctext(d, W/2, 1262, it["point2"], font(42), (70, 70, 80))
-    # スーパーSALE価格(主役)
+    # スーパーSALE価格(主役・紺パネル)
     rrect(d, [90, 1400, W-90, 1660], 44, fill=NAVY)
     ctext(d, W/2, 1420, "スーパーSALE価格", font(46), YEL)
     pr = f"{it['price']:,}"
     ctext(d, W/2, 1470, pr, font(150), WHITE)
     pw, _ = tsize(d, pr, font(150))
     d.text((W/2 + pw/2 + 14, 1545), "円", font=font(60), fill=YEL)
-    ctext(d, W/2, 1740, "▼ リンクは概要欄から", font(50), NAVY, stroke=3, sfill=WHITE)
+    ctext(d, W/2, 1740, "▼ リンクは概要欄から", font(50), WHITE, stroke=4, sfill=NAVY)
     return img
 
 
