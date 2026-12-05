@@ -1,8 +1,15 @@
 # コスパナビ動画スタイル：赤基調「スーパーSALE」テイスト（標準テンプレ）
 
-ユーザー評価：**「赤基調、めっちゃかっこいい。今後はこのテイストで」**（2026-12-05）。
-今後つくるショート動画はこのテイストを標準とする。リファレンス実装＝[`make_supersale_short.py`](make_supersale_short.py)。
-新しい動画は原則これをコピーして `ITEMS` を差し替えるだけで作る。
+ユーザー評価：**「赤基調、めっちゃかっこいい。今後はこのテイストで」**（2026-12-05）→ **「全部あの赤テイストで統一」**（2026-12-06）。
+**コスパナビの全ショート動画はこの赤テイストが標準**。カテゴリ別もふるさともシフトも特集も、例外なく赤。
+既に以下の全ジェネレーターを赤に統一済み（背景＝赤グラデ、順位色は廃止、赤背景の文字は白＋紺縁）：
+- [`make_product_short.py`](make_product_short.py)（家電・日用品カテゴリ）
+- [`make_furusato_short.py`](make_furusato_short.py)（ふるさと納税。※描画部品の定義元でもある）
+- [`make_shift_short.py`](make_shift_short.py)（シフト管理）
+- [`make_supersale_short.py`](make_supersale_short.py)（スーパーSALE特集・リファレンス実装）
+- [`make_winter_heating_short.py`](make_winter_heating_short.py)（冬の暖房コスパ特集）
+
+新しい特集動画は原則 `make_supersale_short.py` か `make_winter_heating_short.py` をコピーして中身を差し替えて作る。
 
 ---
 

@@ -7,6 +7,8 @@ from PIL import ImageDraw
 from make_furusato_short import (font, ctext, tsize, wrap, vgrad, rrect,
                                  build_video, W, H, ORANGE, PINK, YEL, NAVY, WHITE)
 
+RED = (224, 36, 58); RED2 = (150, 14, 32)   # 赤基調テイストに統一(2026-12-06)。VIDEO_STYLE.md参照
+
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # 3サービスのカード内容(上から1位→色は順位で切替)
@@ -29,18 +31,18 @@ def bg(c1, c2):
 
 
 def scene_intro():
-    img, d = bg((255, 138, 76), (255, 92, 138))
+    img, d = bg(RED, RED2)
     cap = "小規模飲食店オーナー必見"
     fs = 52
     while tsize(d, cap, font(fs))[0] > 940 and fs > 30:
         fs -= 2
     hw = max(260, tsize(d, cap, font(fs))[0] / 2 + 44)
     rrect(d, [W/2-hw, 150, W/2+hw, 258], 54, fill=WHITE)
-    ctext(d, W/2, 172, cap, font(fs), ORANGE)
+    ctext(d, W/2, 172, cap, font(fs), RED)
     ctext(d, W/2, 420, "シフト管理", font(150), WHITE, stroke=8, sfill=NAVY)
     ctext(d, W/2, 610, "システム比較", font(132), YEL, stroke=8, sfill=NAVY)
     ctext(d, W/2, 900, "無料で使える", font(78), WHITE, stroke=5, sfill=NAVY)
-    ctext(d, W/2, 1060, "TOP3", font(240), WHITE, stroke=10, sfill=ORANGE)
+    ctext(d, W/2, 1060, "TOP3", font(240), WHITE, stroke=10, sfill=RED)
     ctext(d, W/2, 1420, "Excelのシフト作りがしんどい…", font(52), WHITE, stroke=4, sfill=NAVY)
     ctext(d, W/2, 1500, "10名まで無料で始められる3選", font(52), WHITE, stroke=4, sfill=NAVY)
     ctext(d, W/2, 1760, "コスパナビ", font(60), WHITE, stroke=4, sfill=NAVY)
@@ -49,46 +51,44 @@ def scene_intro():
 
 def scene_rank(rank):
     s = SERVICES[rank]
-    cols = {3: ((120, 170, 255), (90, 130, 220)), 2: ((190, 195, 205), (150, 155, 170)),
-            1: ((255, 200, 70), (255, 150, 40))}
-    img, d = bg(*cols[rank])
+    img, d = bg(RED, RED2)   # 全順位とも赤基調で統一(順位はバッジ＋1位の王冠で区別)
     bx, by = 175, 250
-    d.ellipse([bx-130, by-130, bx+130, by+130], fill=NAVY)
+    d.ellipse([bx-130, by-130, bx+130, by+130], fill=NAVY, outline=WHITE, width=6)
     ctext(d, bx, by-95, "第", font(48), WHITE)
     ctext(d, bx, by-55, str(rank), font(150), YEL)
     ctext(d, bx, by+78, "位", font(40), WHITE)
     if rank == 1:
         d.polygon([(W/2-140, 470), (W/2-70, 560), (W/2, 470), (W/2+70, 560), (W/2+140, 470),
                    (W/2+110, 620), (W/2-110, 620)], fill=YEL, outline=NAVY)
-    # サービス名
-    ctext(d, W/2, 700, s["name"], font(120), NAVY)
+    # サービス名(赤背景なので白文字＋紺縁)
+    ctext(d, W/2, 700, s["name"], font(120), WHITE, stroke=6, sfill=NAVY)
     # タグ(ピル)
     tw = tsize(d, s["tag"], font(46))[0]
     rrect(d, [W/2-tw/2-34, 850, W/2+tw/2+34, 930], 40, fill=NAVY)
     ctext(d, W/2, 864, s["tag"], font(46), YEL)
-    # 無料枠(主役)
+    # 無料枠(主役・白パネル)
     rrect(d, [90, 1010, W-90, 1210], 44, fill=WHITE)
     ctext(d, W/2, 1030, "無料で使える範囲", font(42), (120, 120, 130))
-    ctext(d, W/2, 1085, s["free"], font(104), ORANGE)
-    # ポイント3行
+    ctext(d, W/2, 1085, s["free"], font(104), RED)
+    # ポイント3行(赤背景なので白文字＋紺縁)
     y = 1300
     for ln in s["lines"]:
-        ctext(d, 150, y, "●", font(44), NAVY)
+        ctext(d, 150, y, "●", font(44), YEL)
         fs = 50   # 右端(W-40)まではみ出さないよう自動縮小(文字切れ防止)
         while 230 + tsize(d, ln, font(fs))[0] > W - 40 and fs > 34:
             fs -= 2
-        d.text((230, y-6), ln, font=font(fs), fill=NAVY)
+        ctext(d, 230 + tsize(d, ln, font(fs))[0] / 2, y, ln, font(fs), WHITE, stroke=3, sfill=NAVY)
         y += 120
     return img
 
 
 def scene_outro(yt):
-    img, d = bg((255, 138, 76), (255, 92, 138))
+    img, d = bg(RED, RED2)
     ctext(d, W/2, 300, "料金も機能も", font(64), WHITE, stroke=4, sfill=NAVY)
     ctext(d, W/2, 410, "まるごと比較！", font(104), WHITE, stroke=6, sfill=NAVY)
     rrect(d, [50, 650, W-50, 1020], 50, fill=WHITE)
     ctext(d, W/2, 700, "コスパナビ", font(72), NAVY)
-    ctext(d, W/2, 810, "cospa-navi.com", font(92), ORANGE)
+    ctext(d, W/2, 810, "cospa-navi.com", font(92), RED)
     ctext(d, W/2, 925, "/shift", font(72), NAVY)
     rrect(d, [W/2-470, 1150, W/2+470, 1300], 40, fill=NAVY)
     link = "▼ リンクは 概要欄・コメント欄" if yt else "▼ リンクは プロフィール・スレッド"

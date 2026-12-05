@@ -101,12 +101,13 @@ def paste_card(bg, img, cx, cy, size, rad=40):
 
 ORANGE = (255, 90, 31); PINK = (255, 92, 138); YEL = (255, 209, 74)
 NAVY = (26, 33, 48); WHITE = (255, 255, 255)
+RED = (224, 36, 58); RED2 = (150, 14, 32)   # 赤基調テイストに統一(2026-12-06)。VIDEO_STYLE.md参照
 
 def scene_intro(cat):
-    bg = vgrad((255, 138, 76), (255, 92, 138))
+    bg = vgrad(RED, RED2)
     d = ImageDraw.Draw(bg)
     rrect(d, [W/2-230, 150, W/2+230, 250], 50, fill=WHITE)
-    ctext(d, W/2, 168, "楽天ふるさと納税", font(46), ORANGE)
+    ctext(d, W/2, 168, "楽天ふるさと納税", font(46), RED)
     ctext(d, W/2, 430, "コスパ", font(170), WHITE, stroke=8, sfill=NAVY)
     ctext(d, W/2, 620, "ランキング", font(150), YEL, stroke=8, sfill=NAVY)
     lbl = f"【{cat['title']}編】"
@@ -114,21 +115,18 @@ def scene_intro(cat):
     while tsize(d, lbl, font(fs))[0] > 980 and fs > 48:
         fs -= 4
     ctext(d, W/2, 900, lbl, font(fs), WHITE, stroke=7, sfill=NAVY)
-    ctext(d, W/2, 1080, "TOP3", font(240), WHITE, stroke=10, sfill=ORANGE)
+    ctext(d, W/2, 1080, "TOP3", font(240), WHITE, stroke=10, sfill=RED)
     ctext(d, W/2, 1420, f"1{cat['unit']}あたりの価格で選ぶ！", font(56), WHITE, stroke=4, sfill=NAVY)
     ctext(d, W/2, 1500, "損しない返礼品はコレ", font(56), WHITE, stroke=4, sfill=NAVY)
     ctext(d, W/2, 1760, "コスパナビ", font(60), WHITE, stroke=4, sfill=NAVY)
     return bg
 
 def scene_rank(cat, rank, m, img):
-    cols = {3: ((120, 170, 255), (90, 130, 220), "🥉"), 2: ((190, 195, 205), (150, 155, 170), "🥈"),
-            1: ((255, 200, 70), (255, 150, 40), "🥇")}
-    c1, c2, _ = cols[rank]
-    bg = vgrad(c1, c2)
+    bg = vgrad(RED, RED2)   # 全順位とも赤基調で統一(順位はバッジ＋1位の王冠で区別)
     d = ImageDraw.Draw(bg)
     # 順位バッジ
     bx, by = 175, 250
-    d.ellipse([bx-130, by-130, bx+130, by+130], fill=NAVY)
+    d.ellipse([bx-130, by-130, bx+130, by+130], fill=NAVY, outline=WHITE, width=6)
     ctext(d, bx, by-95, "第", font(48), WHITE)
     ctext(d, bx, by-55, str(rank), font(150), YEL)
     ctext(d, bx, by+78, "位", font(40), WHITE)
@@ -137,35 +135,35 @@ def scene_rank(cat, rank, m, img):
                    (W/2+110, 620), (W/2-110, 620)], fill=YEL, outline=NAVY)
     # 商品画像
     paste_card(bg, img, W/2, 800, 520)
-    # 商品名
+    # 商品名(赤背景なので白文字＋紺縁)
     y = 1120
     for line in wrap(m["name"], 15):
-        y = ctext(d, W/2, y, line, font(50), NAVY) + 8
-    # ヒーロー数値: 円/unit
+        y = ctext(d, W/2, y, line, font(50), WHITE, stroke=4, sfill=NAVY) + 8
+    # ヒーロー数値: 円/unit(白パネル)
     rrect(d, [90, 1300, W-90, 1560], 44, fill=WHITE)
     ctext(d, W/2, 1315, "寄付額あたりの単価", font(42), (120, 120, 130))
-    ctext(d, W/2, 1370, f"{round(m['unit']):,}", font(170), ORANGE)
+    ctext(d, W/2, 1370, f"{round(m['unit']):,}", font(170), RED)
     uw, _ = tsize(d, f"{round(m['unit']):,}", font(170))
     d.text((W/2 + uw/2 + 10, 1450), cat["unitlabel"], font=font(56), fill=NAVY)
     # 情報行
     amt = m['amt']; amt = round(amt, 1) if amt < 10 else round(amt)
     info = f"総量 {amt}{cat['unit']}　寄付 {m['price']:,}円"
-    ctext(d, W/2, 1620, info, font(52), NAVY, stroke=3, sfill=WHITE)
+    ctext(d, W/2, 1620, info, font(52), WHITE, stroke=3, sfill=NAVY)
     star = "★" * round(m['review'])
-    ctext(d, W/2, 1700, f"{star} {m['review']:.2f}（{m['reviewCount']:,}件）", font(46), (230, 90, 30), stroke=3, sfill=WHITE)
+    ctext(d, W/2, 1700, f"{star} {m['review']:.2f}（{m['reviewCount']:,}件）", font(46), YEL, stroke=3, sfill=NAVY)
     rrect(d, [W/2-150, 1790, W/2+150, 1870], 40, fill=NAVY)
     ctext(d, W/2, 1802, f"コスパ {round(m['cospa'])}", font(48), YEL)
     return bg
 
 def scene_outro(cat, yt=True):
-    bg = vgrad((255, 138, 76), (255, 92, 138))
+    bg = vgrad(RED, RED2)
     d = ImageDraw.Draw(bg)
     ctext(d, W/2, 300, "全順位＆他カテゴリは", font(66), WHITE, stroke=4, sfill=NAVY)
     ctext(d, W/2, 400, "コチラ！", font(120), WHITE, stroke=6, sfill=NAVY)
     # URLカード(主役)=直接アクセス用。名前検索は同名サイトが出るのでURLで誘導
     rrect(d, [50, 650, W-50, 1010], 50, fill=WHITE)
     ctext(d, W/2, 700, "コスパナビ", font(72), NAVY)
-    ctext(d, W/2, 810, "cospa-navi.com", font(100), ORANGE)
+    ctext(d, W/2, 810, "cospa-navi.com", font(100), RED)
     # リンク誘導(検索NG→概要欄/コメント or プロフィールの直リンク)
     rrect(d, [W/2-470, 1150, W/2+470, 1300], 40, fill=NAVY)
     link = "▼ リンクは 概要欄・コメント欄" if yt else "▼ リンクは プロフィール・スレッド"

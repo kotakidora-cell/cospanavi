@@ -6,6 +6,10 @@ from PIL import ImageDraw
 from make_furusato_short import (font, ctext, tsize, wrap, vgrad, rrect, paste_card, dl_image,
                                  build_video, W, H, ORANGE, PINK, YEL, NAVY, WHITE)
 
+# 赤基調テイストに統一(2026-12-06ユーザー指定)。VIDEO_STYLE.md 参照。
+RED = (224, 36, 58)
+RED2 = (150, 14, 32)
+
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(BASE, "data")
 PCATS = {"microwave": "電子レンジ", "hair-dryer": "ドライヤー", "humidifier": "加湿器",
@@ -22,7 +26,7 @@ def bg_scene(c1, c2):
     return img, ImageDraw.Draw(img)
 
 def scene_intro(label, sec_label="家電", unit="台"):
-    img, d = bg_scene((255, 138, 76), (255, 92, 138))
+    img, d = bg_scene(RED, RED2)
     # 見出し帯はテキスト幅に合わせて自動伸縮(長いsec_labelでも文字切れしない)
     cap = f"{sec_label}のコスパ比較"
     fs = 48
@@ -30,7 +34,7 @@ def scene_intro(label, sec_label="家電", unit="台"):
         fs -= 2
     hw = max(260, tsize(d, cap, font(fs))[0] / 2 + 44)
     rrect(d, [W/2-hw, 150, W/2+hw, 250], 50, fill=WHITE)
-    ctext(d, W/2, 168, cap, font(fs), ORANGE)
+    ctext(d, W/2, 168, cap, font(fs), RED)
     ctext(d, W/2, 430, "コスパ", font(170), WHITE, stroke=8, sfill=NAVY)
     ctext(d, W/2, 620, "ランキング", font(150), YEL, stroke=8, sfill=NAVY)
     lbl = f"【{label}編】"
@@ -38,18 +42,16 @@ def scene_intro(label, sec_label="家電", unit="台"):
     while tsize(d, lbl, font(fs))[0] > 980 and fs > 48:
         fs -= 4
     ctext(d, W/2, 900, lbl, font(fs), WHITE, stroke=7, sfill=NAVY)
-    ctext(d, W/2, 1080, "TOP3", font(240), WHITE, stroke=10, sfill=ORANGE)
+    ctext(d, W/2, 1080, "TOP3", font(240), WHITE, stroke=10, sfill=RED)
     ctext(d, W/2, 1420, "安くて満足度が高いのは？", font(56), WHITE, stroke=4, sfill=NAVY)
     ctext(d, W/2, 1500, f"損しない1{unit}はコレ", font(56), WHITE, stroke=4, sfill=NAVY)
     ctext(d, W/2, 1760, "コスパナビ", font(60), WHITE, stroke=4, sfill=NAVY)
     return img
 
 def scene_rank(rank, m):
-    cols = {3: ((120, 170, 255), (90, 130, 220)), 2: ((190, 195, 205), (150, 155, 170)),
-            1: ((255, 200, 70), (255, 150, 40))}
-    img, d = bg_scene(*cols[rank])
+    img, d = bg_scene(RED, RED2)   # 全順位とも赤基調で統一(順位はバッジ＋1位の王冠で区別)
     bx, by = 175, 250
-    d.ellipse([bx-130, by-130, bx+130, by+130], fill=NAVY)
+    d.ellipse([bx-130, by-130, bx+130, by+130], fill=NAVY, outline=WHITE, width=6)
     ctext(d, bx, by-95, "第", font(48), WHITE)
     ctext(d, bx, by-55, str(rank), font(150), YEL)
     ctext(d, bx, by+78, "位", font(40), WHITE)
@@ -57,34 +59,34 @@ def scene_rank(rank, m):
         d.polygon([(W/2-140, 470), (W/2-70, 560), (W/2, 470), (W/2+70, 560), (W/2+140, 470),
                    (W/2+110, 620), (W/2-110, 620)], fill=YEL, outline=NAVY)
     paste_card(img, m["_img"], W/2, 800, 520)
-    # ブランド(ノーブランドは非表示)
+    # ブランド(ノーブランドは非表示)。赤背景なので白文字＋紺縁
     y = 1110
     br = m["brand"]
     if "ノーブランド" not in br:
-        ctext(d, W/2, y, br[:16], font(44), (90, 90, 100)); y += 60
+        ctext(d, W/2, y, br[:16], font(44), WHITE, stroke=3, sfill=NAVY); y += 60
     for line in wrap(m["name"], 15):
-        y = ctext(d, W/2, y, line, font(48), NAVY) + 8
-    # ヒーロー: 最安値
+        y = ctext(d, W/2, y, line, font(48), WHITE, stroke=4, sfill=NAVY) + 8
+    # ヒーロー: 最安値(白パネル)
     rrect(d, [90, 1310, W-90, 1560], 44, fill=WHITE)
     ctext(d, W/2, 1325, "最安値", font(42), (120, 120, 130))
     pr = f"{m['minPrice']:,}"
-    ctext(d, W/2, 1372, pr, font(160), ORANGE)
+    ctext(d, W/2, 1372, pr, font(160), RED)
     pw, _ = tsize(d, pr, font(160))
     d.text((W/2 + pw/2 + 12, 1450), "円〜", font=font(56), fill=NAVY)
     # コスパ値 + レビュー
     star = "★" * round(m['review'])
-    ctext(d, W/2, 1620, f"{star} {m['review']:.2f}（{m['reviewCount']:,}件）", font(48), (230, 90, 30), stroke=3, sfill=WHITE)
+    ctext(d, W/2, 1620, f"{star} {m['review']:.2f}（{m['reviewCount']:,}件）", font(48), YEL, stroke=3, sfill=NAVY)
     rrect(d, [W/2-160, 1710, W/2+160, 1795], 42, fill=NAVY)
     ctext(d, W/2, 1722, f"コスパ {round(m['cospa'])}", font(50), YEL)
     return img
 
 def scene_outro(label, slug, sec_label="家電", yt=True):
-    img, d = bg_scene((255, 138, 76), (255, 92, 138))
+    img, d = bg_scene(RED, RED2)
     ctext(d, W/2, 300, f"全順位＆他の{sec_label}も", font(64), WHITE, stroke=4, sfill=NAVY)
     ctext(d, W/2, 400, "コチラ！", font(120), WHITE, stroke=6, sfill=NAVY)
     rrect(d, [50, 650, W-50, 1010], 50, fill=WHITE)
     ctext(d, W/2, 700, "コスパナビ", font(72), NAVY)
-    ctext(d, W/2, 810, "cospa-navi.com", font(100), ORANGE)
+    ctext(d, W/2, 810, "cospa-navi.com", font(100), RED)
     rrect(d, [W/2-470, 1150, W/2+470, 1300], 40, fill=NAVY)
     link = "▼ リンクは 概要欄・コメント欄" if yt else "▼ リンクは プロフィール・スレッド"
     ctext(d, W/2, 1178, link, font(50), YEL)
