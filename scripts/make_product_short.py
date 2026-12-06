@@ -1,7 +1,7 @@
 # 家電コスパランキングのYouTube Short(縦型1080x1920,約23秒)を生成。
 # 家電は「最安値・コスパ値」主役(ふるさと版の円/kgとは別)。描画部品はmake_furusato_shortを再利用。
 # 使い方: python make_product_short.py <slug(例:microwave)>
-import json, os, sys, tempfile, html
+import json, os, sys, tempfile, html, re
 from PIL import ImageDraw
 from make_furusato_short import (font, ctext, tsize, wrap, vgrad, rrect, paste_card, dl_image,
                                  build_video, W, H, ORANGE, PINK, YEL, NAVY, WHITE)
@@ -12,6 +12,26 @@ RED2 = (150, 14, 32)
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(BASE, "data")
+
+# 商品名の先頭に付く楽天のセール煽り文言(【】【20%OFF】◯日迄 クーポン等)を除去して、実際の商品名から始める
+_BRACKET = re.compile(r'[【［\[＜〈].*?[】］\]＞〉]|＼.*?／')
+_PROMO_LEAD = re.compile(
+    r'^[\s　]*(?:'
+    r'\d{1,3}[%％]OFF|最大\d+[%％]OFF|TIME\s*SALE|タイムセール|期間限定|本日限定|限定\d+[^\s　]*|'
+    r'\d+\s*\([^)]*\)\s*\d{1,2}[:：]\d{2}\s*迄|[0-9/()月日木金土日水火：:]+迄|レビュー[^\s　]*|'
+    r'クーポン[^\s　]*|ポイント\d+倍|P\d+倍|送料無料|即納|当日発送|あす楽|新品|正規品|'
+    r'楽天[0-9一１]位|第?[0-9一１]位|話題[^\s　]*|SALE|セール|先着[^\s　]*|数量限定'
+    r')[\s　!！・、,\-]*'
+)
+
+def clean_name(s):
+    s = _BRACKET.sub(' ', s)
+    prev = None
+    while prev != s:   # 先頭のプロモ語を繰り返し除去
+        prev = s
+        s = _PROMO_LEAD.sub('', s).lstrip(' 　/／\\!！★☆・')
+    s = ' '.join(s.split())
+    return s
 PCATS = {"microwave": "電子レンジ", "hair-dryer": "ドライヤー", "humidifier": "加湿器",
          "tablet": "タブレット", "air-purifier": "空気清浄機", "robot-cleaner": "ロボット掃除機",
          "earbuds": "ワイヤレスイヤホン", "monitor": "モニター", "kettle": "電気ケトル",
@@ -117,7 +137,9 @@ def main():
     data = json.load(open(os.path.join(DATA, f"{slug}.json"), encoding="utf-8"))
     top = sorted(data, key=lambda z: -z["cospa"])[:3]
     for m in top:
-        m["name"] = html.unescape(m["name"])   # Yahoo由来の &lt; 等を実体化
+        raw = html.unescape(m["name"])   # Yahoo由来の &lt; 等を実体化
+        cn = clean_name(raw)
+        m["name"] = cn if len(cn) >= 6 else raw   # 短くなりすぎたら元名にフォールバック
         m["brand"] = html.unescape(m["brand"])
         m["_img"] = dl_image(m.get("image", ""))
     scenes = [(scene_intro(label, sec_label, unit), 3.0),
