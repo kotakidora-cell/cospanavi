@@ -224,6 +224,53 @@ RAKUTEN_BANNER_HTML = r"""
 MARATHON = (f'<div class="rbanner">{RAKUTEN_BANNER_HTML.strip()}</div>'
             if RAKUTEN_BANNER_HTML.strip() else '')
 
+# ───────────────────────────────────────────────────────────────────────────
+# 期間限定の手選び特集(楽天スーパーSALE 家電まつり厳選TOP3)。アフィリエイトボタン付き。
+# FEST_END を過ぎると build 時に自動で非表示(空文字)になる安全設計 → 貼り替え忘れでも誤情報が出ない。
+# 価格・OFF率は実ページで確認済み(2026-12-07)。url はアフィリ計測タグを外した素の商品URL。
+FEST_END = datetime.datetime(2026, 12, 11, 1, 59)   # セール終了時刻(JST, これを過ぎたら非表示)
+FEST_TITLE = "楽天スーパーSALE 家電まつり"
+FEST_PERIOD = "12/4(金)20:00〜12/11(金)01:59"
+FEST_ITEMS = [
+    {"rank": 1, "name": "アイリスオーヤマ セラミックヒーター ACH-KD12A", "price": 3820, "off": "61%OFF",
+     "img": "https://shop.r10s.jp/irisplaza-r/cabinet/12113165/imgrc0114683341.jpg",
+     "note": "脱衣所・足元をすぐ暖める小型モデル。自動電源オフ付きで安心。",
+     "url": "https://item.rakuten.co.jp/irisplaza-r/211148/"},
+    {"rank": 2, "name": "アイリスオーヤマ 自動ゴミ回収 サイクロンスティッククリーナー SCD-124PD-NH", "price": 29800, "off": "40%OFF",
+     "img": "https://shop.r10s.jp/irisplaza-r/cabinet/12113165/imgrc0126136307.jpg",
+     "note": "充電ドックがゴミを自動回収。ゴミ捨ての手間が激減する軽量コードレス。",
+     "url": "https://item.rakuten.co.jp/irisplaza-r/212764/"},
+    {"rank": 3, "name": "アイリスオーヤマ スチーム式加湿器 オヤスミスト AHM-MHU", "price": 12800, "off": "",
+     "img": "https://shop.r10s.jp/irisplaza-r/cabinet/12113165/imgrc0132542021.jpg",
+     "note": "上から給水でお手入れ簡単。加熱式で清潔に使える冬の乾燥対策。",
+     "url": "https://item.rakuten.co.jp/irisplaza-r/298878/"},
+]
+
+def _festival_section():
+    if datetime.datetime.now() > FEST_END:
+        return ""   # セール終了 → 自動で非表示(貼り替え不要の安全設計)
+    cards = []
+    for it in FEST_ITEMS:
+        afl = rakuten_afl(it["url"])
+        off = f'<span class="foff">{it["off"]}</span>' if it.get("off") else ""
+        cards.append(
+            f'<div class="fcard"><div class="frank">第{it["rank"]}位</div>'
+            f'<div class="fimg">{off}<img loading="lazy" src="{H.escape(it["img"])}" alt=""></div>'
+            f'<div class="fbody"><h3>{H.escape(it["name"])}</h3>'
+            f'<p>{H.escape(it["note"])}</p>'
+            f'<div class="fprow"><span class="fprice">¥{it["price"]:,}</span>'
+            f'<a class="fbtn" href="{H.escape(afl)}" target="_blank" rel="nofollow sponsored noopener">楽天で見る →</a></div>'
+            f'</div></div>')
+    return (f'<section class="fest"><div class="festhd"><span class="festtag">楽天スーパーSALE</span>'
+            f'<h2>{FEST_TITLE}｜コスパナビ厳選TOP3</h2>'
+            f'<p class="festsub">この期間だけの大幅値引き家電から、買って損しない3つを厳選。'
+            f'<b>{FEST_PERIOD}</b></p></div>'
+            f'<div class="fgrid">{"".join(cards)}</div>'
+            f'<p class="festnote">※ 価格は{FEST_PERIOD}時点。リンクは楽天アフィリエイトを含みます。最新価格・在庫は各商品ページをご確認ください。</p>'
+            f'</section>')
+
+FESTIVAL = _festival_section()
+
 def load(slug):
     d = json.load(open(os.path.join(DATA, slug + ".json"), encoding="utf-8"))
     for m in d:
@@ -859,6 +906,7 @@ def build_hub(built):
     body = f"""
 <div class="hero"><h1>コスパナビ<span class="yr">2026</span></h1>
 <p class="lead">レビュー満足度と価格から、<b>本当にコスパの良い製品</b>を独自スコアでランキング。<b>重視ポイントや予算を調整</b>して、あなたに最適な1台が見つかります。<b>毎日価格を調査・更新</b>し、現時点で最もコスパの良い商品を選択できます。</p></div>
+{FESTIVAL}
 {AD}{FURU_BANNER}{NICHIYO_BANNER}{ADMIN_BANNER}{MARATHON}
 <h2 id="ranking">家電コスパ ランキング</h2>
 <div class="hgrid">{_hubcards(KADEN_CATS, built)}</div>
@@ -1064,6 +1112,26 @@ a{color:var(--accent2)}
 .rbanner{display:flex;flex-direction:column;align-items:center;margin:18px 0}
 .rbanner a{line-height:0;max-width:100%}
 .rbanner img{max-width:100%;height:auto;border:0;border-radius:12px}
+.fest{background:linear-gradient(160deg,#e0243a,#96122a);border-radius:20px;padding:22px 20px 16px;margin:20px 0;box-shadow:0 8px 28px rgba(150,14,32,.28)}
+.festhd{text-align:center;color:#fff;margin-bottom:16px}
+.festtag{display:inline-block;background:#fff;color:#e0243a;font-weight:900;font-size:.82rem;border-radius:999px;padding:3px 16px;letter-spacing:.02em}
+.festhd h2{margin:.35em 0 .1em;color:#fff;font-size:1.4rem;border:0;padding:0}
+.festsub{margin:.2em 0 0;font-size:.9rem;color:#ffe3e8}.festsub b{color:#ffd84d}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fcard{background:var(--card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 3px 12px rgba(0,0,0,.18)}
+.frank{background:#1a2238;color:#ffd84d;font-weight:900;text-align:center;padding:6px 0;font-size:1.05rem;letter-spacing:.04em}
+.fimg{position:relative;background:#fff;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:10px}
+.fimg img{max-width:100%;max-height:100%;object-fit:contain}
+.foff{position:absolute;top:8px;right:8px;background:#ffd84d;color:#e0243a;font-weight:900;font-size:.95rem;border-radius:10px;padding:3px 10px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.fbody{padding:12px 13px 14px;display:flex;flex-direction:column;flex:1}
+.fbody h3{margin:0 0 .3em;font-size:.95rem;line-height:1.4;color:var(--ink)}
+.fbody p{margin:0 0 .7em;font-size:.8rem;color:var(--sub);flex:1}
+.fprow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fprice{font-weight:900;font-size:1.35rem;color:#e0243a}
+.fbtn{background:#bf0000;color:#fff;font-weight:800;text-decoration:none;border-radius:999px;padding:8px 16px;font-size:.88rem;white-space:nowrap}
+.fbtn:hover{background:#a00000}
+.festnote{margin:12px 2px 2px;font-size:.72rem;color:#ffd0d8;text-align:center}
+@media(max-width:700px){.fgrid{grid-template-columns:1fr}.fcard{flex-direction:row}.frank{writing-mode:vertical-rl;padding:0 6px;display:flex;align-items:center;justify-content:center}.fimg{width:38%;flex:none;aspect-ratio:auto}.fbody{flex:1}.festhd h2{font-size:1.15rem}}
 .ebridge{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#fff3ec,#ffe6f0);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:14px;padding:14px 18px;margin:16px 0;text-decoration:none;color:var(--ink);box-shadow:0 2px 10px rgba(255,122,69,.12)}
 .ebridge .eico{font-size:2rem;flex:none}.ebridge h3{margin:0;font-size:1.05rem;color:#c2410c}.ebridge p{margin:3px 0 0;font-size:.82rem;color:#6b5a52}.ebridge .ego{margin-left:auto;color:#fff;background:var(--accent);border-radius:999px;padding:7px 16px;font-weight:800;white-space:nowrap}
 main{max-width:1000px;margin:0 auto;padding:8px 16px 50px}
