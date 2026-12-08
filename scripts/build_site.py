@@ -838,9 +838,9 @@ def build_shift_compare():
 
 <div class="sftcards">
 <article class="sftcard sftcard-1">
-<div class="sfthead"><span class="sftrank">1位</span><div><h2>楽々シフト<span class="sfttag">水商売〜飲食に強い</span></h2><p class="sftsub">希望はURLで集めて1クリックで下書き。安さが段違い</p></div></div>
+<div class="sfthead"><span class="sftrank">1位</span><div><h2>シフクラ<span class="sfttag">水商売〜飲食に強い</span></h2><p class="sftsub">希望はURLで集めて1クリックで下書き。安さが段違い</p></div></div>
 <div class="sftfree">👥 <b>10人まで 0円</b><span class="sftnote">カード登録なし・すぐ使える</span></div>
-<div class="sftprice">11〜19人目：<b>1人 50円/月</b> ／ 20人目〜：<b>1人 100円/月</b><br><span class="sftex">例）20人＝550円、30人＝1,550円。店舗数・管理者アカウントが増えても料金は変わりません。</span></div>
+<div class="sftprice">11人目〜：<b>1人 100円/月</b><br><span class="sftex">例）20人＝1,000円、30人＝2,000円。店舗数・管理者アカウントが増えても料金は変わりません。</span></div>
 <ul class="sftul">
 <li><b>7〜L・19:00表記</b>、25:00（深夜）対応で<b>夜のお店に最適</b>。同伴・体入も扱える</li>
 <li>スタッフは<b>アプリ/ログイン不要</b>。配ったURLから希望を入れるだけ→未提出も一目</li>
@@ -848,7 +848,7 @@ def build_shift_compare():
 <li>※勤怠打刻・給与計算・バック計算は非対応（シフト表づくりに特化）</li>
 </ul>
 <p class="sftfor"><b>こんな店に：</b>キャバ・ラウンジ・ガールズバー・スナック〜飲食・小売・サロンで、<b>とにかく安く・簡単にシフト表だけ</b>作りたい店</p>
-<a class="buy big" href="{SIGNUP}" target="_blank" rel="nofollow noopener">楽々シフトを無料ではじめる →</a>
+<a class="buy big" href="{SIGNUP}" target="_blank" rel="nofollow noopener">シフクラを無料ではじめる →</a>
 </article>
 
 <article class="sftcard">
@@ -878,9 +878,9 @@ def build_shift_compare():
 
 <h2>ひと目で比較</h2>
 <div class="sfttable"><table class="cmp3">
-<tr><th>　</th><th>楽々シフト</th><th>アシフト</th><th>ジョブカン勤怠</th></tr>
+<tr><th>　</th><th>シフクラ</th><th>アシフト</th><th>ジョブカン勤怠</th></tr>
 <tr><td>無料枠</td><td><b>10人まで0円</b></td><td>10名まで無料</td><td>無料プランあり</td></tr>
-<tr><td>11人〜の料金</td><td><b>50〜100円/人</b>と安い</td><td>有料（要確認）</td><td>有料（要確認）</td></tr>
+<tr><td>11人〜の料金</td><td><b>一律100円/人</b>と安い</td><td>有料（要確認）</td><td>有料（要確認）</td></tr>
 <tr><td>夜のお店対応</td><td><b>◎ 7〜L表記・同伴/体入</b></td><td>△</td><td>△</td></tr>
 <tr><td>勤怠・給与</td><td>非対応</td><td>非対応</td><td><b>対応</b></td></tr>
 <tr><td>手軽さ</td><td>スタッフ登録不要</td><td>登録不要で簡単</td><td>多機能で設定多め</td></tr>
@@ -888,15 +888,15 @@ def build_shift_compare():
 
 <h2>結論：どれを選ぶ？</h2>
 <div class="pkverdict"><b>タイプ別の答え</b>
-<strong>水商売・飲食で「とにかく安く・簡単にシフト表」</strong>なら<strong>楽々シフト</strong>。夜のお店の表記（7〜L）や同伴・体入まで考えられていて、10人までは無料、増えても激安です。<br>
+<strong>水商売・飲食で「とにかく安く・簡単にシフト表」</strong>なら<strong>シフクラ</strong>。夜のお店の表記（7〜L）や同伴・体入まで考えられていて、10人までは無料、増えても激安です。<br>
 <strong>最小機能でシンプルに</strong>使いたいなら<strong>アシフト</strong>、<strong>勤怠・給与までまとめたい</strong>なら<strong>ジョブカン勤怠</strong>。まずは無料枠で試して、お店に合うものを選ぶのがおすすめです。</div>
-<a class="buy big" href="{SIGNUP}" target="_blank" rel="nofollow noopener">まずは楽々シフトを無料で試す →</a>
+<a class="buy big" href="{SIGNUP}" target="_blank" rel="nofollow noopener">まずはシフクラを無料で試す →</a>
 
 <p class="note">※各社の料金・無料枠・機能は変更される場合があります。最新の内容は各公式サイトでご確認ください。本ページはプロモーション（PR）を含みます。</p>
 </div>
 """
     title = "小規模飲食店のシフト管理システム比較2026｜無料で始める3選（水商売対応）"
-    desc = "小規模飲食店・水商売向けシフト管理システムを無料枠・料金・機能で比較。10名まで無料で始められる楽々シフト・アシフト・ジョブカン勤怠を正直に比較しました。"
+    desc = "小規模飲食店・水商売向けシフト管理システムを無料枠・料金・機能で比較。10名まで無料で始められるシフクラ・アシフト・ジョブカン勤怠を正直に比較しました。"
     open(os.path.join(SITE, "shift.html"), "w", encoding="utf-8").write(
         shell(title, desc, body, path="shift.html"))
 
