@@ -68,7 +68,7 @@ def scene_intro(label, sec_label="家電", unit="台"):
     ctext(d, W/2, 1760, "コスパナビ", font(60), WHITE, stroke=4, sfill=NAVY)
     return img
 
-def scene_rank(rank, m):
+def scene_rank(rank, m, usuf=None):
     img, d = bg_scene(RED, RED2)   # 全順位とも赤基調で統一(順位はバッジ＋1位の王冠で区別)
     bx, by = 175, 250
     d.ellipse([bx-130, by-130, bx+130, by+130], fill=NAVY, outline=WHITE, width=6)
@@ -86,18 +86,31 @@ def scene_rank(rank, m):
         ctext(d, W/2, y, br[:16], font(44), WHITE, stroke=3, sfill=NAVY); y += 60
     for line in wrap(m["name"], 15):
         y = ctext(d, W/2, y, line, font(48), WHITE, stroke=4, sfill=NAVY) + 8
-    # ヒーロー: 最安値(白パネル)
-    rrect(d, [90, 1310, W-90, 1560], 44, fill=WHITE)
-    ctext(d, W/2, 1325, "最安値", font(42), (120, 120, 130))
-    pr = f"{m['minPrice']:,}"
-    ctext(d, W/2, 1372, pr, font(160), RED)
-    pw, _ = tsize(d, pr, font(160))
-    d.text((W/2 + pw/2 + 12, 1450), "円〜", font=font(56), fill=NAVY)
+    # ヒーロー(白パネル)。単価カテゴリ(日用品・ペット)は「1枚あたり単価」を主役に、総額は補足で添える
+    if usuf and m.get("unit"):
+        rrect(d, [90, 1300, W-90, 1545], 44, fill=WHITE)
+        ctext(d, W/2, 1312, f"1{usuf}あたり", font(42), (120, 120, 130))
+        pr = f"{m['unit']:,}"
+        ctext(d, W/2, 1356, pr, font(150), RED)
+        pw, _ = tsize(d, pr, font(150))
+        d.text((W/2 + pw/2 + 12, 1430), "円", font=font(54), fill=NAVY)
+        amt = m.get("amt")
+        sub = f"{round(amt):,}{usuf}で ¥{m['minPrice']:,}" if amt else f"最安 ¥{m['minPrice']:,}"
+        ctext(d, W/2, 1575, sub, font(44), WHITE, stroke=4, sfill=NAVY)
+        sy, cy = 1650, 1730
+    else:
+        rrect(d, [90, 1310, W-90, 1560], 44, fill=WHITE)
+        ctext(d, W/2, 1325, "最安値", font(42), (120, 120, 130))
+        pr = f"{m['minPrice']:,}"
+        ctext(d, W/2, 1372, pr, font(160), RED)
+        pw, _ = tsize(d, pr, font(160))
+        d.text((W/2 + pw/2 + 12, 1450), "円〜", font=font(56), fill=NAVY)
+        sy, cy = 1620, 1710
     # コスパ値 + レビュー
     star = "★" * round(m['review'])
-    ctext(d, W/2, 1620, f"{star} {m['review']:.2f}（{m['reviewCount']:,}件）", font(48), YEL, stroke=3, sfill=NAVY)
-    rrect(d, [W/2-160, 1710, W/2+160, 1795], 42, fill=NAVY)
-    ctext(d, W/2, 1722, f"コスパ {round(m['cospa'])}", font(50), YEL)
+    ctext(d, W/2, sy, f"{star} {m['review']:.2f}（{m['reviewCount']:,}件）", font(48), YEL, stroke=3, sfill=NAVY)
+    rrect(d, [W/2-160, cy, W/2+160, cy+85], 42, fill=NAVY)
+    ctext(d, W/2, cy+12, f"コスパ {round(m['cospa'])}", font(50), YEL)
     return img
 
 def scene_outro(label, slug, sec_label="家電", yt=True):
@@ -124,12 +137,14 @@ def main():
         sec = CATEGORIES[slug].get("section", "kaden")
     except Exception:
         label, sec = PCATS.get(slug, slug), "kaden"
-    sec_label = "日用品" if sec == "nichiyo" else "家電"
+    sec_label = {"nichiyo": "日用品", "pet": "ペット用品"}.get(sec, "家電")
+    usuf = ""   # 単価カテゴリ(日用品・ペット)の単位(枚/ロール/kg等)。あれば「1◯あたり単価」を主役にする
     try:
         sec_label = CATEGORIES[slug].get("short_sec", sec_label)   # カテゴリ別の見出し上書き(例:ゲーミング家具)
+        usuf = CATEGORIES[slug].get("unit_suffix", "")
     except Exception:
         pass
-    unit = "つ" if sec == "nichiyo" else "台"   # 飲料・日用品は「1台」が不自然なので「1つ」に
+    unit = usuf or ("つ" if sec == "nichiyo" else "台")   # 助数詞。単価カテゴリは単位(枚等)、飲料日用品は「つ」、家電は「台」
     try:
         unit = CATEGORIES[slug].get("short_unit", unit)   # カテゴリ別の助数詞上書き(例:スマホケース=個)
     except Exception:
@@ -143,8 +158,8 @@ def main():
         m["brand"] = html.unescape(m["brand"])
         m["_img"] = dl_image(m.get("image", ""))
     scenes = [(scene_intro(label, sec_label, unit), 3.0),
-              (scene_rank(3, top[2]), 5.0), (scene_rank(2, top[1]), 5.0),
-              (scene_rank(1, top[0]), 7.0), (scene_outro(label, slug, sec_label, yt), 5.0)]
+              (scene_rank(3, top[2], usuf), 5.0), (scene_rank(2, top[1], usuf), 5.0),
+              (scene_rank(1, top[0], usuf), 7.0), (scene_outro(label, slug, sec_label, yt), 5.0)]
     tmp = tempfile.mkdtemp(); pngs, durs = [], []
     for i, (im, du) in enumerate(scenes):
         p = os.path.join(tmp, f"s{i}.png"); im.save(p); pngs.append(p); durs.append(du)
@@ -154,11 +169,15 @@ def main():
     scenes[3][0].save(os.path.join(outdir, f"{slug}-frame1.png"))
     def bp(m):  # ブランド読み上げ(ノーブランドは省略)
         return f"{m['brand']}、" if "ノーブランド" not in m["brand"] else ""
+    def pv(m):  # 価格読み上げ: 単価カテゴリは「1枚あたり約X円」、それ以外は「最安X円」
+        if usuf and m.get("unit"):
+            return f"1{usuf}あたり約{m['unit']:,}円"
+        return f"最安{m['minPrice']:,}円"
     texts = [
         f"{label}のコスパ最強ランキング、トップ3！安くて満足度が高いのはどれ？",
-        f"第3位。{bp(top[2])}最安{top[2]['minPrice']:,}円、コスパ{round(top[2]['cospa'])}。",
-        f"第2位。{bp(top[1])}最安{top[1]['minPrice']:,}円、コスパ{round(top[1]['cospa'])}。",
-        f"そして第1位は、{bp(top[0])}最安{top[0]['minPrice']:,}円、コスパ{round(top[0]['cospa'])}！これが今いちばんお得です。",
+        f"第3位。{bp(top[2])}{pv(top[2])}、コスパ{round(top[2]['cospa'])}。",
+        f"第2位。{bp(top[1])}{pv(top[1])}、コスパ{round(top[1]['cospa'])}。",
+        f"そして第1位は、{bp(top[0])}{pv(top[0])}、コスパ{round(top[0]['cospa'])}！これが今いちばんお得です。",
         "全順位とコスパ比較はコスパナビで。" + ("概要欄のリンクからどうぞ。" if yt else "プロフィールのリンクからどうぞ。"),
     ]
     # 声の出し分け: YouTube=青山龍星(男,13) / Threads=春日部つむぎ(女,8)。VV_SPEAKER指定時はそれを優先
