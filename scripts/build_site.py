@@ -45,15 +45,18 @@ CAT_ORDER = ["robot-cleaner", "air-purifier", "portable-power", "stick-cleaner",
              "coffee-maker", "kotatsu", "electric-blanket", "ceramic-heater", "printer", "fan", "dishwasher", "gaming-chair", "mobile-monitor", "office-chair",
              "bath-phone-case", "solar-light"]
 NICHIYO_ORDER = ["toilet-paper", "rice", "tissue", "detergent", "beverage"]   # 日用品(section=nichiyo)。別ハブ /nichiyo に出す
-ALL_ORDER = CAT_ORDER + NICHIYO_ORDER
+PET_ORDER = ["pet-sheet"]   # ペット用品(section=pet)。別ハブ /pet に出す
+ALL_ORDER = CAT_ORDER + NICHIYO_ORDER + PET_ORDER
 CATS = [{"slug": s, "file": s + ".html", "icon": CATEGORIES[s]["icon"],
          "label": CATEGORIES[s]["label"], "genre": CATEGORIES[s]["genre"],
          "section": CATEGORIES[s].get("section", "kaden"),
          "desc": CATEGORIES[s]["desc"]} for s in ALL_ORDER]
 KADEN_CATS = [c for c in CATS if c["section"] == "kaden"]
 NICHIYO_CATS = [c for c in CATS if c["section"] == "nichiyo"]
+PET_CATS = [c for c in CATS if c["section"] == "pet"]
 COMING = ["コーヒーミル", "昇降デスク", "布団乾燥機"]
 NICHIYO_COMING = ["ゴミ袋", "キッチンペーパー", "ラップ", "乾電池", "柔軟剤"]
+PET_COMING = ["猫砂", "ペットフード", "おやつ", "爪とぎ", "自動給餌器"]
 
 def pid(m):
     # URLは「ブランド+型番」の安定キーから生成（商品名/代表出品が変わってもURLは不変＝SEO安定）。
@@ -107,6 +110,8 @@ DRAWER_NAV = (
     '<div class="dsub"><a href="/#ranking">ランキング</a><a href="/#compare">徹底比較</a></div></div>'
     '<div class="dgrp"><button class="dpar" onclick="cnTog(this)">日用品<span class="darr">▾</span></button>'
     '<div class="dsub"><a href="/nichiyo#ranking">ランキング</a><a href="/nichiyo#compare">徹底比較</a></div></div>'
+    '<div class="dgrp"><button class="dpar" onclick="cnTog(this)">ペット用品<span class="darr">▾</span></button>'
+    '<div class="dsub"><a href="/pet#ranking">ランキング</a><a href="/pet#compare">徹底比較</a></div></div>'
     '<a class="dlink" href="/osusume">イチオシ商品</a>'
     '<a class="dlink" href="/shift">飲食店シフト管理<span class="n">PR</span></a>'
     '<a class="dlink" href="/about">コスパとは</a>'
@@ -344,7 +349,7 @@ def build_category(cfg):
     GUIDE_HTML, faq_ld = render_guide(cfg["slug"], cfg["label"])
     lo, med, q1, q3 = price_stats(data)
     sec = CATEGORIES[cfg["slug"]].get("section", "kaden")
-    unit = "品" if sec == "nichiyo" else "機種"
+    unit = "品" if sec in ("nichiyo", "pet") else "機種"
     ucfg = CATEGORIES[cfg["slug"]]
     usuf = ucfg.get("unit_suffix", "")      # 1ロール/1kg/1箱あたり表示用の単位
     ulabel = ucfg.get("unit_label", "")
@@ -375,8 +380,12 @@ def build_category(cfg):
     soba = (f'<div class="soba"><span class="sicon">💰</span><div><b>{cfg["label"]}の価格相場</b>'
             f'<span class="smt">（{UPDATED}時点・{len(data)}{unit}の実売最安値より）</span><br>'
             f'最安 <b>¥{lo:,}</b> ／ 相場（中央値） <b>¥{med:,}</b> ／ ボリュームゾーン <b>¥{q1:,}〜¥{q3:,}</b>{uline}</div></div>')
-    crumb = ('<a href="/">コスパナビ</a> › <a href="/nichiyo">日用品</a> › ' + cfg["label"]) if sec == "nichiyo" \
-            else ('<a href="/">コスパナビ</a> › ' + cfg["label"])
+    if sec == "nichiyo":
+        crumb = '<a href="/">コスパナビ</a> › <a href="/nichiyo">日用品</a> › ' + cfg["label"]
+    elif sec == "pet":
+        crumb = '<a href="/">コスパナビ</a> › <a href="/pet">ペット用品</a> › ' + cfg["label"]
+    else:
+        crumb = '<a href="/">コスパナビ</a> › ' + cfg["label"]
     body = f"""
 <nav class="crumb">{crumb}</nav>
 <h1>{cfg['label']} コスパ最強ランキング＆価格相場<span class="yr">2026</span></h1>
@@ -423,6 +432,8 @@ def build_category(cfg):
     bc_items = [("コスパナビ", SITE_URL + "/")]
     if sec == "nichiyo":
         bc_items.append(("日用品", SITE_URL + "/nichiyo"))
+    elif sec == "pet":
+        bc_items.append(("ペット用品", SITE_URL + "/pet"))
     bc_items.append((cfg["label"], None))
     ld_list = [ld, breadcrumb_ld(bc_items)]
     if faq_ld:
@@ -754,6 +765,8 @@ FURU_BANNER = ('<a class="fbanner" href="/furusato"><div class="hico">🍚</div>
                '<p>「実質2,000円で本当にお得な返礼品は？」楽天ふるさと納税を<b>寄付額あたりの内容量（円/kg）</b>とレビューでコスパランキング。定期便も総量換算。</p></div><span class="fgo">見る →</span></a>')
 NICHIYO_BANNER = ('<a class="fbanner" href="/nichiyo"><div class="hico">🧻</div><div><h3>日用品コスパ分析<span class="n">NEW</span></h3>'
                   '<p>トイレットペーパー・米・ティッシュなど<b>毎日使う日用品</b>を、価格×満足度の独自コスパ値でランキング。まとめ買い・大容量の最適解が分かる。</p></div><span class="fgo">見る →</span></a>')
+PET_BANNER = ('<a class="fbanner" href="/pet"><div class="hico">🐾</div><div><h3>ペット用品コスパ分析<span class="n">NEW</span></h3>'
+              '<p>ペットシーツなど<b>毎日使うペット用品</b>を、価格×満足度の独自コスパ値でランキング。薄型・厚型・大容量まとめ買いの最適解が分かる。</p></div><span class="fgo">見る →</span></a>')
 ADMIN_BANNER = ('<a class="fbanner" href="/osusume"><div class="hico">🛍️</div><div><h3>イチオシ商品レビュー<span class="n">NEW</span></h3>'
                 '<p>実際に選んだ<b>おすすめの逸品</b>を、写真と本音レビューでピンポイント紹介。「これ気になる！」が見つかる編集コーナー。</p></div><span class="fgo">見る →</span></a>')
 KADEN_BANNER = ('<a class="fbanner" href="/"><div class="hico">🔌</div><div><h3>家電コスパ ランキング</h3>'
@@ -763,7 +776,7 @@ SHIFT_BANNER = ('<a class="fbanner" href="/shift"><div class="hico">🗓️</div
 
 def _hubcards(cats, built):
     return "".join(f'<a class="hcard" href="{U(c["file"])}"><div class="hico">{c["icon"]}</div>'
-                   f'<div><h3>{c["label"]}<span class="n">{built.get(c["slug"], 0)}{"品" if c["section"]=="nichiyo" else "機種"}</span></h3>'
+                   f'<div><h3>{c["label"]}<span class="n">{built.get(c["slug"], 0)}{"品" if c["section"] in ("nichiyo", "pet") else "機種"}</span></h3>'
                    f'<p>{c["desc"]}</p></div></a>' for c in cats)
 
 def _nichiyo_cards(cats, built):
@@ -907,7 +920,7 @@ def build_hub(built):
 <div class="hero"><h1>コスパナビ<span class="yr">2026</span></h1>
 <p class="lead">レビュー満足度と価格から、<b>本当にコスパの良い製品</b>を独自スコアでランキング。<b>重視ポイントや予算を調整</b>して、あなたに最適な1台が見つかります。<b>毎日価格を調査・更新</b>し、現時点で最もコスパの良い商品を選択できます。</p></div>
 {FESTIVAL}
-{AD}{FURU_BANNER}{NICHIYO_BANNER}{ADMIN_BANNER}{MARATHON}
+{AD}{FURU_BANNER}{NICHIYO_BANNER}{PET_BANNER}{ADMIN_BANNER}{MARATHON}
 <h2 id="ranking">家電コスパ ランキング</h2>
 <div class="hgrid">{_hubcards(KADEN_CATS, built)}</div>
 <div class="soonbox"><p class="lead">今後追加予定：</p>{coming}</div>
@@ -933,7 +946,7 @@ def build_nichiyo_hub(built):
 {MARATHON}
 {_cmp_section(NICHIYO_CATS, "日用品")}
 <h2>ほかのコスパ分析</h2>
-{ADMIN_BANNER}{FURU_BANNER}{KADEN_BANNER}
+{ADMIN_BANNER}{PET_BANNER}{FURU_BANNER}{KADEN_BANNER}
 {ABOUT_SEC}
 </div>
 """
@@ -943,6 +956,31 @@ def build_nichiyo_hub(built):
         shell("日用品コスパ分析2026｜トイレットペーパー・米・ティッシュを価格×満足度で比較",
               "毎日使う日用品を独自コスパ値でランキング。トイレットペーパー・米・ティッシュの大容量・まとめ買いのコスパ最強が分かる。毎日自動更新。",
               body, path="nichiyo.html", head=bc_head))
+
+def build_pet_hub(built):
+    # ペット用品ハブ(/pet) — 日用品ハブと同じ.nv2スコープのリッチカード版
+    coming = "".join(f'<span class="soon">{c}</span>' for c in PET_COMING)
+    body = f"""
+<div class="nv2">
+<nav class="crumb"><a href="/">コスパナビ</a> › ペット用品</nav>
+<div class="nhero"><h1>ペット用品コスパ分析<span class="yr">2026</span></h1>
+<p>ペットシーツ（トイレシート）など<b>毎日使うペット用品</b>を、価格×レビュー満足度の独自コスパ値でランキング。<b>薄型・厚型・大容量の「本当にお得な1つ」</b>がすぐ見つかります。</p></div>
+<h2 id="ranking">カテゴリから選ぶ</h2>
+{_nichiyo_cards(PET_CATS, built)}
+<div class="soonbox"><p class="lead">今後追加予定：</p>{coming}</div>
+{MARATHON}
+{_cmp_section(PET_CATS, "ペット用品")}
+<h2>ほかのコスパ分析</h2>
+{ADMIN_BANNER}{NICHIYO_BANNER}{FURU_BANNER}{KADEN_BANNER}
+{ABOUT_SEC}
+</div>
+"""
+    bc = breadcrumb_ld([("コスパナビ", SITE_URL + "/"), ("ペット用品", None)])
+    bc_head = f'<script type="application/ld+json">{json.dumps(bc, ensure_ascii=False)}</script>'
+    open(os.path.join(SITE, "pet.html"), "w", encoding="utf-8").write(
+        shell("ペット用品コスパ分析2026｜ペットシーツを価格×満足度で比較",
+              "毎日使うペット用品を独自コスパ値でランキング。ペットシーツ（トイレシート）の薄型・厚型・大容量まとめ買いのコスパ最強が分かる。毎日自動更新。",
+              body, path="pet.html", head=bc_head))
 
 # ================= イチオシ商品（手選びのブログ型レビュー /osusume） =================
 def _pk_buybox(p, big=True):
@@ -1350,6 +1388,7 @@ if __name__ == "__main__":
     nbrand = build_brands()
     build_hub(built)
     build_nichiyo_hub(built)
+    build_pet_hub(built)
     build_osusume_hub()
     build_shift_compare()
     build_static()

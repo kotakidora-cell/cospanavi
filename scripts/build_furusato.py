@@ -120,6 +120,8 @@ def nav():
         '<div class="dsub"><a href="/#ranking">ランキング</a><a href="/#compare">徹底比較</a></div></div>'
         '<div class="dgrp"><button class="dpar" onclick="cnTog(this)">日用品<span class="darr">▾</span></button>'
         '<div class="dsub"><a href="/nichiyo#ranking">ランキング</a><a href="/nichiyo#compare">徹底比較</a></div></div>'
+        '<div class="dgrp"><button class="dpar" onclick="cnTog(this)">ペット用品<span class="darr">▾</span></button>'
+        '<div class="dsub"><a href="/pet#ranking">ランキング</a><a href="/pet#compare">徹底比較</a></div></div>'
         '<a class="dlink" href="/osusume">イチオシ商品</a>'
         '<a class="dlink" href="/shift">飲食店シフト管理<span class="n">PR</span></a>'
         '<a class="dlink" href="/about">コスパとは</a>'
