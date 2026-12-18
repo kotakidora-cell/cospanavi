@@ -22,6 +22,7 @@ SITE = os.path.join(BASE, "site")
 PDIR = os.path.join(SITE, "product"); os.makedirs(PDIR, exist_ok=True)
 CDIR = os.path.join(SITE, "compare"); os.makedirs(CDIR, exist_ok=True)
 UPDATED = datetime.date.today().isoformat()  # ビルド日を自動反映（毎日の更新で日付が進む）
+YEAR = datetime.date.today().year  # 表示用の年。タイトル/見出しの「西暦」はビルド時の年を自動反映(2027年以降も手直し不要)
 SITE_NAME = "コスパナビ"
 SITE_URL = "https://cospa-navi.com"
 # AdSense（rankingsjpと同一アカウント pub-8706760047070867。審査用に全ページ<head>へ設置）
@@ -45,7 +46,7 @@ CAT_ORDER = ["robot-cleaner", "air-purifier", "portable-power", "stick-cleaner",
              "coffee-maker", "kotatsu", "electric-blanket", "ceramic-heater", "printer", "fan", "dishwasher", "gaming-chair", "mobile-monitor", "office-chair",
              "bath-phone-case", "solar-light"]
 NICHIYO_ORDER = ["toilet-paper", "rice", "tissue", "detergent", "beverage"]   # 日用品(section=nichiyo)。別ハブ /nichiyo に出す
-PET_ORDER = ["pet-sheet"]   # ペット用品(section=pet)。別ハブ /pet に出す
+PET_ORDER = ["pet-sheet", "cat-litter"]   # ペット用品(section=pet)。別ハブ /pet に出す
 ALL_ORDER = CAT_ORDER + NICHIYO_ORDER + PET_ORDER
 CATS = [{"slug": s, "file": s + ".html", "icon": CATEGORIES[s]["icon"],
          "label": CATEGORIES[s]["label"], "genre": CATEGORIES[s]["genre"],
@@ -56,7 +57,7 @@ NICHIYO_CATS = [c for c in CATS if c["section"] == "nichiyo"]
 PET_CATS = [c for c in CATS if c["section"] == "pet"]
 COMING = ["コーヒーミル", "昇降デスク", "布団乾燥機"]
 NICHIYO_COMING = ["ゴミ袋", "キッチンペーパー", "ラップ", "乾電池", "柔軟剤"]
-PET_COMING = ["猫砂", "ペットフード", "おやつ", "爪とぎ", "自動給餌器"]
+PET_COMING = ["ペットフード", "おやつ", "爪とぎ", "キャットタワー", "自動給餌器"]
 
 def pid(m):
     # URLは「ブランド+型番」の安定キーから生成（商品名/代表出品が変わってもURLは不変＝SEO安定）。
@@ -179,6 +180,12 @@ def breadcrumb_ld(pairs):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
 
 def shell(title, desc, body, base="", head="", path=None, image=None, noindex=False):
+    # 西暦の自動反映: ソース中の「2026」はビルド時の年に一括置換(タイトル/説明/見出しの<span class="yr">)。
+    # これで2027年になっても各ページのソースを手直しせず、毎日のビルドで自動更新される。
+    if YEAR != 2026:
+        y = str(YEAR)
+        title = title.replace("2026", y); desc = desc.replace("2026", y)
+        body = body.replace('class="yr">2026<', f'class="yr">{y}<')
     canon = ""
     if path is not None:
         cpath = U(path)   # 拡張子なしの絶対パス（"/"や"/robot-cleaner"）

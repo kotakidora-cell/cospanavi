@@ -137,6 +137,11 @@ def foot():
             f'<p class="muted">当サイトはアフィリエイト広告を利用しています。<a href="/privacy">プライバシーポリシー</a></p></footer>')
 
 def shell(title, desc, body, path, head=""):
+    # 西暦の自動反映: ソース中の「2026」はビルド時の年に一括置換(タイトル/説明/見出し)。2027年以降も手直し不要。
+    if datetime.date.today().year != 2026:
+        y = str(datetime.date.today().year)
+        title = title.replace("2026", y); desc = desc.replace("2026", y)
+        body = body.replace('class="yr">2026<', f'class="yr">{y}<')
     url = SITE_URL + U(path)
     canon = (f'<link rel="canonical" href="{url}">'
              f'<meta property="og:type" content="website"><meta property="og:title" content="{H.escape(title)}">'

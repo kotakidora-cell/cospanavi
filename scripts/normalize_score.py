@@ -21,7 +21,11 @@ def amt_count(name, noun):   # → 総数(ロール/箱 等)。「8ロール×8�
     n = _norm(name)
     mul = re.findall(rf"(\d+)\s*{noun}\s*(?:入り|入|巻)?\s*[×xX＊*]\s*(\d+)", n)
     mul += re.findall(rf"(\d+)\s*{noun}\s*入り?\s*[（(]\s*(\d+)\s*(?:個|袋|箱|梱|ケース|パック|セット|Ｐ|P)", n)
-    if mul: return max(int(a) * int(b) for a, b in mul)
+    if mul:
+        prods = {int(a) * int(b) for a, b in mul}
+        # 「7L×6袋 5L×4袋」等、複数のパック構成が混在する選べる系listingは内容量が一意に定まらずスキップ
+        # (最安バリエーション価格×最大内容量で偽の高コスパになるのを防ぐ。amt_weightと同じ曖昧回避方針)
+        return prods.pop() if len(prods) == 1 else None
     cnts = sorted({int(x) for x in re.findall(rf"(\d+)\s*{noun}", n)})
     return cnts[-1] if cnts else None
 
