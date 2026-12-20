@@ -203,6 +203,11 @@ def shell(title, desc, body, base="", head="", path=None, image=None, noindex=Fa
     verify = f'<meta name="google-site-verification" content="{SITE_VERIFY}">' if SITE_VERIFY else ""
     return ("<!doctype html><html lang=\"ja\"><head><meta charset=\"utf-8\">"
             "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
+            "<link rel=\"icon\" href=\"/favicon.ico\" sizes=\"any\">"
+            "<link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\">"
+            "<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/favicon-32.png\">"
+            "<link rel=\"apple-touch-icon\" href=\"/favicon-180.png\">"
+            "<meta name=\"theme-color\" content=\"#ff5a1f\">"
             f"<title>{H.escape(title)}</title><meta name=\"description\" content=\"{H.escape(desc)}\">"
             f"{robots}{verify}{canon}<link rel=\"stylesheet\" href=\"/styles.css?v={CSS_VER}\">{ADSENSE}{head}</head><body>"
             + nav(base) + GO5 + "<main>" + body + "</main>" + foot(base) + LINKSWITCH + "</body></html>")
